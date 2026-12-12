@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GoalZone — har kungi futbol o'yinlari taqvimi.">
+  <title>GoalZone — Har kungi futbol taqvimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a class="logo" href="#home"><span class="logo-mark">G</span> GOAL<span>ZONE</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Bosh sahifa</a></li>
+        <li><a href="#matches">Kunlik o'yinlar</a></li>
+        <li><a href="#leagues">Ligalar</a></li>
+        <li><a href="#about">Biz haqimizda</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg"></div><div class="hero-shade"></div>
+      <div class="container hero-inner" data-aos="fade-up">
+        <span class="eyebrow"><i></i> HAR KUNGI FUTBOL TAQVIMI</span>
+        <h1>BUGUNGI<br><span>O'YINLAR.</span><br>ERTANGI HAYAJON.</h1>
+        <p>Bugun, ertaga yoki istalgan sanada qaysi jamoalar o'ynashini ko'ring. Uchrashuv vaqtlari Toshkent vaqti bilan ko'rsatiladi.</p>
+        <a class="btn btn-primary" href="#matches">Jadvalni ko'rish <span>↘</span></a>
+        <div class="hero-foot"><span>HAR KUNI YANGILANADI</span><span>ASIA / TASHKENT — UTC+5</span></div>
+      </div>
+    </section>
+
+    <section class="section matches" id="matches">
+      <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+          <span class="eyebrow">KUNLIK UCHRASHUVLAR</span>
+          <h2>HAR KUNGI <span>FUTBOL JADVALI</span></h2>
+          <p>Kunlardan birini tanlang. Sayt shu sana uchun mavjud o'yinlarni yuklaydi.</p>
+        </div>
+
+        <div class="day-strip" id="dayStrip" aria-label="Kun tanlash"></div>
+
+        <div class="filters" data-aos="fade-up">
+          <label class="date-label" for="matchDate"><span>ISTALGAN SANANI TANLANG</span><input id="matchDate" type="date"></label>
+          <label class="league-select-label">MUSOBAQA
+            <select id="leagueFilter">
+              <option value="all">Barcha ligalar</option>
+              <option value="eng.1">Premier League</option>
+              <option value="esp.1">La Liga</option>
+              <option value="ita.1">Serie A</option>
+              <option value="ger.1">Bundesliga</option>
+              <option value="fra.1">Ligue 1</option>
+              <option value="uefa.champions">Champions League</option>
+              <option value="fifa.world">Jahon chempionati</option>
+            </select>
+          </label>
+          <button class="refresh-btn" id="refreshBtn"><span>↻</span> Jadvalni yangilash</button>
+        </div>
+
+        <div class="schedule-info">
+          <div><span class="status-dot"></span><span id="scheduleDate">Tanlangan sana</span></div>
+          <small id="matchCount">O'yinlar yuklanmoqda...</small>
+        </div>
+        <div id="matchList" class="match-list" aria-live="polite">
+          <div class="loading-state"><span class="loader"></span><p>O'yinlar yuklanmoqda...</p></div>
+        </div>
+        <p class="source-note">Jadval ochiq ESPN sport ma'lumotlari xizmatidan olinadi. Faqat tanlangan musobaqalar bo'yicha xizmatda mavjud bo'lgan uchrashuvlar ko'rsatiladi. Ba'zi ligalar yoki quyi divizionlar qamrab olinmasligi mumkin.</p>
+      </div>
+    </section>
+
+    <section class="section leagues" id="leagues">
+      <div class="container">
+        <div class="section-heading" data-aos="fade-up">
+          <span class="eyebrow">MUSOBAQANI TANLANG</span>
+          <h2>SEVIMLI <span>LIGANGIZ</span></h2>
+          <p>Ligani bossangiz, o'sha musobaqaning tanlangan kundagi uchrashuvlari chiqadi.</p>
+        </div>
+        <div class="league-grid">
+          <button class="league-card" data-league="eng.1" data-aos="fade-up"><b>🏴</b><strong>Premier League</strong><span>Angliya</span></button>
+          <button class="league-card" data-league="esp.1" data-aos="fade-up" data-aos-delay="80"><b>🇪🇸</b><strong>La Liga</strong><span>Ispaniya</span></button>
+          <button class="league-card" data-league="ita.1" data-aos="fade-up" data-aos-delay="160"><b>🇮🇹</b><strong>Serie A</strong><span>Italiya</span></button>
+          <button class="league-card" data-league="ger.1" data-aos="fade-up" data-aos-delay="240"><b>🇩🇪</b><strong>Bundesliga</strong><span>Germaniya</span></button>
+          <button class="league-card" data-league="fra.1" data-aos="fade-up" data-aos-delay="320"><b>🇫🇷</b><strong>Ligue 1</strong><span>Fransiya</span></button>
+          <button class="league-card" data-league="uefa.champions" data-aos="fade-up" data-aos-delay="400"><b>🏆</b><strong>Champions League</strong><span>Yevropa</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="container about-inner" data-aos="fade-up">
+        <span class="eyebrow">GOALZONE</span>
+        <h2>FUTBOLDAN <span>DOIMO XABARDOR</span></h2>
+        <p>GoalZone — futbol muxlislari uchun har kungi uchrashuvlar taqvimi. Sana va musobaqani tanlang, jamoalar nomi, boshlanish vaqti hamda o'yin holatini kuzating.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><a class="logo" href="#home"><span class="logo-mark">G</span> GOAL<span>ZONE</span></a><p>© 2026 GoalZone • Futbol muxlislari uchun</p><a href="#home">Yuqoriga ↑</a></div></footer>
+  <button class="back-to-top" id="backToTop" aria-label="Yuqoriga qaytish">↑</button>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
